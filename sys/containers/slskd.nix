@@ -19,7 +19,7 @@
         SLSKD_VPN = "true";
         SLSKD_VPN_PORT_FORWARDING = "true";
         SLSKD_VPN_GLUETUN_URL = "http://127.0.0.1:8000";
-	SLSKD_SLSK_SERVER_MTU = "1500";
+        SLSKD_SLSK_SERVER_MTU = "1500";
       };
       environmentFiles = [
         config.age.secrets.slskd.path
