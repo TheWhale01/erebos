@@ -55,13 +55,6 @@
       ];
     };
   };
-  virtualisation.oci-containers.registries = {
-    "docker.io" = {
-      location = "docker.io";
-      insecure = false;
-      blocked = false;
-    };
-  };
   services.traefik.dynamicConfigOptions.http = {
     services.slskd.loadBalancer.servers = [{
       url = "http://127.0.0.1:${toString vars.slskd.port}";

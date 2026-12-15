@@ -3,9 +3,6 @@
 {
   services.hermes-agent = {
     enable = true;
-    environmentFiles = [
-      config.age.secrets.hermes.path
-    ];
     settings = {
       model = {
         provider = "openrouter";
@@ -34,6 +31,11 @@
     ];
     environment = {
       WIKI_PATH = "/var/lib/hermes/workspace/blog-ideas";
+    };
+    serviceConfig = {
+      EnvironmentFile = [
+        config.age.secrets.hermes.path
+      ];
     };
   };
   systemd.services.hermes-dashboard = {
