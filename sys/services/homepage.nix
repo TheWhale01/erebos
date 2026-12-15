@@ -219,6 +219,13 @@
               href = "https://opengym.${vars.traefik.domain}";
             };
           }
+          {
+            OpenNutrition = {
+              icon = "opennutrition.png";
+              description = "Open Nutrition — self-hosted nutrition tracker";
+              href = "https://opennutrition.${vars.traefik.domain}";
+            };
+          }
         ];
       }
       {
@@ -329,9 +336,9 @@
           columns = 4;
         };
         "Admin Tools" = {
-          style = "row";
-          columns = 4;
-        };
+        style = "row";
+        columns = 4;
+      };
       };
       theme = "dark";
       background = {
