@@ -295,6 +295,106 @@
               href = "https://hermes-dashboard.${vars.traefik.domain}";
             };
           }
+          {
+            Prometheus = {
+              icon = "prometheus.png";
+              description = "Monitoring system and time series database";
+              href = "https://prometheus.${vars.traefik.domain}";
+              widget = {
+                type = "prometheus";
+                url = "http://127.0.0.1:9090";
+              };
+            };
+          }
+          {
+            Alertmanager = {
+              icon = "alertmanager.png";
+              description = "Alerting for Prometheus";
+              href = "https://alertmanager.${vars.traefik.domain}";
+              widget = {
+                type = "alertmanager";
+                url = "http://127.0.0.1:9093";
+              };
+            };
+          }
+          {
+            Loki = {
+              icon = "loki.png";
+              description = "Log aggregation system";
+              href = "https://loki.${vars.traefik.domain}";
+              widget = {
+                type = "loki";
+                url = "http://127.0.0.1:3100";
+              };
+            };
+          }
+          {
+            Alloy = {
+              icon = "alloy.png";
+              description = "Log shipping and metrics collection";
+              href = "https://alloy.${vars.traefik.domain}";
+            };
+          }
+          {
+            LlamaCpp = {
+              icon = "llamacpp.png";
+              description = "Local LLM inference server (LFM3-1.7B Q6_K)";
+              href = "https://llamacpp.${vars.traefik.domain}";
+              widget = {
+                type = "llamacpp";
+                url = "http://127.0.0.1:8080";
+              };
+            };
+          }
+          {
+            Sunshine = {
+              icon = "sunshine.png";
+              description = "Remote gaming server (Sunshine + Moonlight)";
+              href = "https://sunshine.${vars.traefik.domain}";
+            };
+          }
+          {
+            Nginx = {
+              icon = "nginx.png";
+              description = "Static PDF host (anaisbuche)";
+              href = "https://anaisbuche.${vars.traefik.domain}";
+            };
+          }
+          {
+            Cleanerr = {
+              icon = "cleanerr.png";
+              description = "Download cleanup daemon";
+              href = "https://cleanerr.${vars.traefik.domain}";
+            };
+          }
+          {
+            Fwupd = {
+              icon = "fwupd.png";
+              description = "Firmware update daemon";
+              href = "https://fwupd.${vars.traefik.domain}";
+            };
+          }
+          {
+            Geoip = {
+              icon = "geoip.png";
+              description = "MaxMind GeoIP database updater";
+              href = "https://geoip.${vars.traefik.domain}";
+            };
+          }
+          {
+            Smartd = {
+              icon = "smartd.png";
+              description = "SMART disk monitoring";
+              href = "https://smartd.${vars.traefik.domain}";
+            };
+          }
+          {
+            Openssh = {
+              icon = "openssh.png";
+              description = "SSH server";
+              href = "https://ssh.${vars.traefik.domain}";
+            };
+          }
         ];
       }
     ];
@@ -330,7 +430,7 @@
         };
         "Admin Tools" = {
           style = "row";
-          columns = 4;
+          columns = 6;
         };
       };
       theme = "dark";
