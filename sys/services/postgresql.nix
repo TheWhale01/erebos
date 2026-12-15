@@ -7,6 +7,7 @@ let
     { name = "authentik"; ensureDBOwnership = true; }
     { name = "matrix-synapse"; ensureDBOwnership = true; }
     { name = "mas"; ensureDBOwnership = true; }
+    { name = "opennutrition"; ensureDBOwnership = true; }
   ];
   databases = [
     "vaultwarden"
@@ -14,6 +15,7 @@ let
     "authentik"
     "matrix-synapse"
     "mas"
+    "opennutrition"
   ];
 in
 {

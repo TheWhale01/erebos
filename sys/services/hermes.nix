@@ -9,7 +9,7 @@
     settings = {
       model = {
         provider = "openrouter";
-        default = "recursive/flint-v1.0:free";
+        default = "nvidia/nemotron-3-ultra-550b-a55b:free";
       };
       fallback_providers = [{
         provider = "custom";

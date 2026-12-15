@@ -1,9 +1,9 @@
-{ config, pkgs, vars, pkgs-unstable, ... }:
+{ config, pkgs, vars, ... }:
 
 {
   services.jellyfin = {
     enable = true;
-    package = pkgs-unstable.jellyfin;
+    package = pkgs.jellyfin;
   };
   services.traefik.dynamicConfigOptions.http = {
     services.jellyfin.loadBalancer.servers = [{
@@ -49,4 +49,8 @@
       ${pkgs.python3.withPackages (ps: with ps; [ requests ])}/bin/python3 ${./get_m3u.py}
     '';
   };
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p udp -s 212.27.38.253 -j nixos-fw-accept
+    iptables -A nixos-fw -p udp -s 192.168.1.128 -j nixos-fw-accept
+  '';
 }

@@ -3,6 +3,10 @@
 {
   age = {
     secrets = {
+      opennutrition = {
+        file = ../secrets/${env}/opennutrition.age;
+        mode = "0400";
+      };
       maxmind = {
         file = ../secrets/shared/maxmind.age;
         mode = "0400";

@@ -5,6 +5,7 @@
     enable = true;
     host = "127.0.0.1";
     mediaLocation = "/data/Immich";
+    machine-learning.enable = false;
     settings = {
       newVersionCheck.enabled = true;
       oauth = {

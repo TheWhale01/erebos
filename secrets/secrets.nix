@@ -41,6 +41,7 @@ in
   "prod/matrix/appservice.age".publicKeys = prod;
   "prod/matrix/mas.age".publicKeys = prod;
   "prod/matrix/matrix.age".publicKeys = prod;
+  "prod/opennutrition.age".publicKeys = prod;
 
   "stage/aurral.age".publicKeys = stage;
   "stage/actualbudget.age".publicKeys = stage;
@@ -58,4 +59,5 @@ in
   "stage/matrix/appservice.age".publicKeys = stage;
   "stage/matrix/mas.age".publicKeys = stage;
   "stage/matrix/matrix.age".publicKeys = stage;
+  "stage/opennutrition.age".publicKeys = stage;
 }

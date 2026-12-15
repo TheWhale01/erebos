@@ -1,9 +1,9 @@
-{ vars, pkgs-unstable, config, ... }:
+{ vars, pkgs, config, ... }:
 
 {
   services.n8n = {
     enable = true;
-    package = pkgs-unstable.n8n;
+    package = pkgs.n8n;
     environment = {
       N8N_EDITOR_BASE_URL = "https://n8n.${vars.traefik.domain}";
     };

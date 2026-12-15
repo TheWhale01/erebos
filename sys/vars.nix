@@ -97,4 +97,7 @@
   loki = {
     uid = "P8E80F9AEF21F6940";
   };
+  opennutrition = {
+    port = 3007;
+  };
 }

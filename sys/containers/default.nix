@@ -12,18 +12,27 @@
     ./aurral.nix
     ./opengym.nix
     ./slskd.nix
+    ./opennutrition.nix
   ];
 
   virtualisation = {
     oci-containers.backend = "podman";
     containers = {
       enable = true;
-      storage.settings.storage = {
-        driver = "overlay";
-        runroot = "/run/containers/storage";
-        graphroot = "/var/lib/containers/storage";
-        rootless_storage_path = "/tmp/containers-$USER";
-        options.overlay.mountopt = "nodev,metacopy=on";
+      storage = {
+        settings.storage = {
+          driver = "overlay";
+          rootless_storage_path = "/tmp/containers-$USER";
+          options.overlay.mountopt = "nodev,metacopy=on";
+        };
+        rootful.settings.storage = {
+          runroot = "/run/containers/storage";
+          graphroot = "/var/lib/containers/storage";
+        };
+        rootless.settings.storage = {
+          runroot = "/run/user/$UID/containers/storage";
+          graphroot = "/tmp/containers-$USER/storage";
+        };
       };
     };
     podman = {
