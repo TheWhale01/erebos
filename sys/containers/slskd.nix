@@ -27,7 +27,7 @@
       extraOptions = [ "--network=container:gluetun-slskd" ];
     };
     gluetun-slskd = {
-      image = "qmcgaw/gluetun:latest";
+      image = "docker.io/qmcgaw/gluetun:latest";
       extraOptions = [
         "--cap-add=NET_ADMIN"
         "--cap-add=NET_RAW"
@@ -44,6 +44,7 @@
         VPN_PORT_FORWARDING = "on";
         VPN_PORT_FORWARDING_PROVIDER = "protonvpn";
         HTTP_CONTROL_SERVER_ADDRESS = "127.0.0.1:8000";
+        WIREGUARD_MTU = "1420";
       };
       environmentFiles = [
         config.age.secrets.gluetun-slskd.path
@@ -52,6 +53,13 @@
         "gluetun-slskd:/gluetun"
         "/tmp/gluetun-slskd:/tmp/gluetun"
       ];
+    };
+  };
+  virtualisation.oci-containers.registries = {
+    "docker.io" = {
+      location = "docker.io";
+      insecure = false;
+      blocked = false;
     };
   };
   services.traefik.dynamicConfigOptions.http = {
